@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NBL Scoreboard</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TELA 1 · SELEÇÃO DE EQUIPES ============ -->
+<main id="screenSetup" class="screen setup">
+  <header class="setup-head">
+    <img class="league-mark" src="logos/nbl_badge.png" alt="NBL">
+    <div>
+      <h1>Nova partida</h1>
+      <p>Escolha o mandante e o visitante entre as 16 franquias.</p>
+    </div>
+  </header>
+
+  <button id="resumeBanner" class="resume" hidden type="button"></button>
+
+  <section class="slots" aria-label="Equipes da partida">
+    <div class="slot" id="slotHome" role="button" tabindex="0" data-slot="home">
+      <span class="slot-role">Mandante</span>
+      <span class="slot-tile"><img alt=""></span>
+      <span class="slot-name">Toque e escolha</span>
+      <button type="button" class="slot-clear" aria-label="Limpar mandante" hidden>×</button>
+    </div>
+    <div class="vs">×</div>
+    <div class="slot" id="slotAway" role="button" tabindex="0" data-slot="away">
+      <span class="slot-role">Visitante</span>
+      <span class="slot-tile"><img alt=""></span>
+      <span class="slot-name">Toque e escolha</span>
+      <button type="button" class="slot-clear" aria-label="Limpar visitante" hidden>×</button>
+    </div>
+  </section>
+
+  <p id="pickHint" class="pick-hint"></p>
+  <section id="teamGrid" class="team-grid" aria-label="Times disponíveis"></section>
+
+  <footer class="setup-foot">
+    <label class="qlen">
+      <span>Duração do quarto</span>
+      <select id="qMinSel" aria-label="Duração do quarto em minutos">
+        <option value="1">1 min</option>
+        <option value="2" selected>2 min</option>
+        <option value="3">3 min</option>
+        <option value="5">5 min</option>
+        <option value="10">10 min</option>
+        <option value="12">12 min</option>
+      </select>
+    </label>
+    <button id="btnStart" class="primary" type="button" disabled>Abrir placar</button>
+  </footer>
+</main>
+
+<!-- ============ TELA 2 · PLACAR ============ -->
+<main id="screenGame" class="screen game" hidden>
+  <section class="stage" id="stage">
+    <div class="bar" id="bar">
+      <div class="cell league"><img src="logos/nbl_badge.png" alt="NBL"></div>
+
+      <button class="cell team home" id="teamHome" type="button">
+        <span class="tile"><img alt=""></span>
+        <span class="tname"><small class="tday"></small><b class="tnick"></b><i class="tcode"></i></span>
+        <span class="tscore">0</span>
+        <span class="ribbon">Vencedor</span>
+      </button>
+
+      <button class="cell team away" id="teamAway" type="button">
+        <span class="tile"><img alt=""></span>
+        <span class="tname"><small class="tday"></small><b class="tnick"></b><i class="tcode"></i></span>
+        <span class="tscore">0</span>
+        <span class="ribbon">Vencedor</span>
+      </button>
+
+      <div class="cell clock">
+        <div class="qline" id="qLine">Quarto 1/6</div>
+        <div class="time" id="timeText">2:00</div>
+        <div class="pips" id="pips"></div>
+      </div>
+
+      <div class="cell status"><span class="chip" id="statusChip">Pronto</span></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel">
+    <div id="resultBanner" class="result" hidden></div>
+
+    <div class="mainctl">
+      <button id="btnMain" class="primary big" type="button">Iniciar partida</button>
+      <div class="row">
+        <button id="btnUndo" type="button">↶ Desfazer ponto</button>
+        <button id="btnMinus" type="button" aria-label="Tirar 10 segundos">−10s</button>
+        <button id="btnPlus" type="button" aria-label="Somar 10 segundos">+10s</button>
+      </div>
+      <div class="row">
+        <button id="btnReset" type="button">Reiniciar</button>
+        <button id="btnFull" type="button">Tela cheia</button>
+        <button id="btnSound" type="button">Som: on</button>
+        <button id="btnTeams" type="button">Trocar times</button>
+      </div>
+    </div>
+
+    <div class="teamctl" data-side="home">
+      <header><span class="mini"><img alt=""></span><div><span class="role">Mandante</span><b class="nm"></b></div><output class="pts">0</output></header>
+      <div class="row add"><button data-pts="1" type="button">+1</button><button data-pts="2" type="button">+2</button><button data-pts="3" type="button">+3</button></div>
+      <div class="row sub"><button data-pts="-1" type="button">−1</button><button data-pts="-2" type="button">−2</button><button data-pts="-3" type="button">−3</button></div>
+    </div>
+
+    <div class="teamctl" data-side="away">
+      <header><span class="mini"><img alt=""></span><div><span class="role">Visitante</span><b class="nm"></b></div><output class="pts">0</output></header>
+      <div class="row add"><button data-pts="1" type="button">+1</button><button data-pts="2" type="button">+2</button><button data-pts="3" type="button">+3</button></div>
+      <div class="row sub"><button data-pts="-1" type="button">−1</button><button data-pts="-2" type="button">−2</button><button data-pts="-3" type="button">−3</button></div>
+    </div>
+  </section>
+
+  <button id="btnPanelToggle" class="panel-toggle" type="button" aria-label="Mostrar ou esconder controles">Controles</button>
+</main>
+
+<dialog id="confirmDlg">
+  <form method="dialog">
+    <h2 id="cdTitle"></h2>
+    <p id="cdText"></p>
+    <div class="dlg-actions">
+      <button value="cancel" type="submit">Cancelar</button>
+      <button value="ok" type="submit" class="primary" id="cdOk">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="teams.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
